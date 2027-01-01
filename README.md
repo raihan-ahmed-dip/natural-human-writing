@@ -106,6 +106,8 @@ skills/natural-human-writing/
 docs/research.md                   sources and how they shaped the rules
 docs/testing.md                    what was tested, and the results
 tests/                             checker tests and before/after samples
+directory-edition/                 text-only copy for Anthropic's plugin directory
+tools/                             the script that builds that copy
 ```
 
 Run the tests with:
