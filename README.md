@@ -118,7 +118,7 @@ python3 -m unittest discover -s tests
 
 ## Privacy and help
 
-The skill is a set of text instructions and one script that runs where Claude runs it. It collects nothing and contacts no outside service. Your text is handled by Claude under your own Claude account.
+The skill is a set of text instructions and one script that runs where Claude runs it. The copy made for Anthropic's plugin directory has no script. The skill works on the text you give Claude, including any names or contact details in it. It collects and stores nothing, and contacts no outside service. Your text is handled by Claude under your own Claude account.
 
 - **Claude doesn't use the skill:** name it in your request, such as "use natural-human-writing", and check that it is turned on.
 - **The upload fails:** use the ZIP from the release page, not GitHub's "Source code" download.
