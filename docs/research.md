@@ -37,6 +37,5 @@ Paraphrasing defeated several detectors. Comparing a text with a provider's stor
 
 ## Limits of this project
 
-- The bundled samples were written by following the skill, and the checker compared their facts. That is a small check by its author and not an independent study.
-- No commercial AI detector has been run on the output.
+- Testing so far is small and was done by the project itself. [Test results](testing.md) has the details.
 - The research is mostly about English. The principles should carry over to other languages, but the word list does not.

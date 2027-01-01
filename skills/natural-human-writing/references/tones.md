@@ -39,7 +39,7 @@ When the user provides their own writing, it outranks this table and the general
 - vocabulary level, regional spelling and recurring expressions
 - paragraph length, and use of lists
 
-Follow the habits without copying whole phrases from the sample. Correct grammar and spelling errors unless the user wants them kept. Use only the user's own sample or one they have the right to use, and do not imitate a real person in order to deceive someone.
+Follow the habits without copying whole phrases from the sample. If the sample is full of personal reactions and the user supplied only facts, humour that comes from those facts is fine. An invented reaction is not. Correct grammar and spelling errors unless the user wants them kept. Use only the user's own sample or one they have the right to use, and do not imitate a real person in order to deceive someone.
 
 ## Writers working in a second language
 

@@ -35,6 +35,15 @@ class Facts(unittest.TestCase):
         self.assertTrue(changes("```\nx = 1\n```", "```\nx  = 1\n```"))
 
 
+    def test_number_words_match_digits(self):
+        self.assertEqual(changes("took 7 months", "Seven months"), set())
+        self.assertEqual(changes("from five hours to one", "from 5 hours to 1"), set())
+        self.assertTrue(changes("took 7 months", "took six months"))
+
+    def test_names(self):
+        self.assertEqual(c.names("Ask Maria in Leeds.", "Ask Mario in Leeds."), {"missing": ["Maria"], "new": ["Mario"]})
+
+
 class Style(unittest.TestCase):
     def test_hidden_and_decorative(self):
         found = c.characters("a\u200bb \u2014 \U0001F680 \u2192")

@@ -1,6 +1,9 @@
 {
   "name": "natural-human-writing",
-  "owner": { "name": "Raihan Ahmed Dip" },
+  "description": "The natural-human-writing skill for Claude: natural text in the tone you choose, with facts unchanged.",
+  "owner": {
+    "name": "Raihan Ahmed Dip"
+  },
   "plugins": [
     {
       "name": "natural-human-writing",

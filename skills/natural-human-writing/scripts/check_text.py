@@ -40,6 +40,11 @@ FENCE_RE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1[ \t]*$", re.M | re.S)
 URL_RE = re.compile(r"(?:https?://|www\.)[^\s<>\"')\]]+|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 NUM_RE = re.compile(r"(?<![\w.])[$€£¥₹৳]?\d+(?:[.,:/-]\d+)*%?")
 QUOTE_RE = re.compile(r'"([^"\n]{3,})"')
+NAME_RE = re.compile(r"(?<=[a-z] )(?<!Dear )[A-Z][\w'-]*[a-z][\w'-]*")
+NUMBER_WORDS = dict(zip(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+    "fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy "
+    "eighty ninety".split(), list(range(21)) + list(range(30, 100, 10))))
 # Zero-width joiner and non-joiner are legitimate in several scripts and emoji.
 JOINERS = {"\u200c", "\u200d"}
 
@@ -59,14 +64,33 @@ def facts(text):
     return out
 
 
+def spelled(text):
+    """Count number words, so that "7" and "seven" are treated as the same fact."""
+    return Counter(str(NUMBER_WORDS[w]) for w in re.findall(r"[a-z]+", text.lower())
+                   if w in NUMBER_WORDS)
+
+
 def compare(source, draft):
     a, b = facts(source), facts(draft)
+    words_a, words_b = spelled(source), spelled(draft)
+    # A digit on one side is matched by extra uses of its word on the other.
+    a["number"], b["number"] = (a["number"] - (words_b - words_a),
+                                b["number"] - (words_a - words_b))
     diffs = []
     for kind in a:
         for change, items in (("missing", a[kind] - b[kind]), ("new", b[kind] - a[kind])):
             diffs += [{"change": change, "kind": kind, "text": t, "count": n}
                       for t, n in items.items()]
     return diffs
+
+
+def names(source, draft):
+    """Capitalized words inside sentences of one text that the other lacks."""
+    def missing(a, b):
+        known = b.lower()
+        return sorted({n for n in NAME_RE.findall(a) if n.lower() not in known})
+    source, draft = straight(source), straight(draft)
+    return {"missing": missing(source, draft), "new": missing(draft, source)}
 
 
 def characters(text):
@@ -102,6 +126,7 @@ def check(draft, source=None):
     total = sum(hits.values())
     return {"words": words,
             "fact_differences": compare(source, draft) if source is not None else None,
+            "names": names(FENCE_RE.sub(" ", source), prose) if source is not None else None,
             "characters": characters(prose),
             "stock_phrases": dict(hits.most_common()),
             "phrases_clustered": total >= 3 and total / max(words, 1) > 0.01,
@@ -121,6 +146,9 @@ def show(r):
             text = d["text"] if len(d["text"]) <= 90 else d["text"][:87] + "..."
             print("  %s %s: %s%s" % (d["change"], d["kind"], text.replace("\n", "\\n"),
                                      " (x%d)" % d["count"] if d["count"] > 1 else ""))
+    for change, found in (r["names"] or {}).items():
+        if found:
+            print("Names to review, %s: %s" % (change, ", ".join(found)))
     for label, key in (("Characters to review", "characters"), ("Stock phrases", "stock_phrases")):
         if r[key]:
             print(label + ": " + ", ".join("%s x%d" % kv for kv in r[key].items()))
@@ -132,7 +160,7 @@ def show(r):
               "range %(shortest)d to %(longest)d" % x)
         if x["very_even"]:
             print("  Lengths are very even. Read it aloud and check the rhythm.")
-    print("Note: names, meaning and certainty still need a human or model reread.")
+    print("Note: meaning and certainty still need a human or model reread.")
 
 
 def main():

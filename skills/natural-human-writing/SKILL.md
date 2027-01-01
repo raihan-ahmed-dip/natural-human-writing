@@ -4,7 +4,7 @@ description: Writes new text or rewrites existing text so it reads like a carefu
 license: MIT
 metadata:
   author: raihan-ahmed-dip
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Natural human writing
@@ -36,13 +36,15 @@ Before rewriting, note every name, number, date, unit, price, link, quotation, c
 
 Never add a fact, source, statistic, anecdote, feeling or personal experience that the user did not supply. Made-up detail is the easiest way to sound human and the worst way to do it. Where the text needs a detail you lack, ask for it, or write a plain sentence without it. If a placeholder is unavoidable, mark it clearly and tell the user.
 
+Conventional courtesies are fine in new text ("thank you", "I'd welcome the chance to discuss this"). A reason, motive, habit or feeling is a fact about the writer: "I've always admired your company" needs their word for it. Small connecting details count too, such as "so the team can rest" or "just reply to this email". If you infer one that the reader might act on or question, tell the user.
+
 ## 4. Write it
 
 Do not go through the source swapping words. Synonym swaps keep the machine-made structure and add odd vocabulary. Understand the point, then say it again from the beginning.
 
 **Say the thing.** Open with what the reader needs. Cut introductions that announce the topic and endings that repeat it. Stop when you have finished.
 
-**Be specific.** Replace claims of importance with the fact that makes it important. If the source holds no such fact, cut the claim.
+**Be specific.** Replace claims of importance with the fact that makes it important. If the source holds no such fact, cut the claim. The same goes for an empty reason such as "due to unforeseen circumstances", unless the reader would ask why.
 
 **Use ordinary words.** Prefer "is", "has", "use", "help", "show" and "about" to "serves as", "boasts", "utilize", "facilitate", "showcase" and "regarding". Repeating the right word beats rotating synonyms.
 
@@ -78,17 +80,21 @@ Then check:
 4. Are grammar, spelling and punctuation correct?
 5. Is specialized content untouched?
 
-If you can run Python, save both versions and run the bundled checker for a rewrite longer than a few paragraphs, or for any text with many figures:
+If you can run Python, run the bundled checker on any rewrite longer than a few paragraphs or with many figures. Save only the finished text and only the original text, without your notes, the user's request or a writing sample. The script is in this skill's folder, so give its full path:
 
 ```bash
-python3 scripts/check_text.py draft.txt --source original.txt
+python3 <skill-folder>/scripts/check_text.py draft.txt --source original.txt
 ```
 
-It reports missing or new numbers, links and quotations, altered code blocks, unusual characters and clusters of stock phrases. It is an editing aid and does not detect AI. Use judgement on each item: a flagged word may be the right word.
+It reports missing or new numbers, links, quotations and names, altered code blocks, unusual characters and clusters of stock phrases. Exit code 1 means there are differences to look at, not that the script failed. It is an editing aid and does not detect AI. Use judgement on each item: a flagged word may be the right word.
 
 ## 6. Deliver
 
-Give the finished text first, ready to copy. Add a note only if the user must know something: a fact that needs confirming, a likely mistake in specialized text, or a gap you could not fill. Do not describe your editing or praise the result. Offer alternatives only if asked.
+Give the finished text first, ready to copy. Add a note only if the user must know something: a fact that needs confirming, a date or figure in the source that does not add up, a likely mistake in specialized text, or a gap the reader will notice, such as no way to place an order. Put the note after a line containing only `---`, so it is not copied by accident. Answer any direct question from the user there too.
+
+If you left the whole text unchanged because it is specialized, say so and why before showing it.
+
+For an email, include a subject line unless it is a reply, and sign off with the name you were given. If there is none, use the business name or a marked placeholder. Do not describe your editing or praise the result. Offer alternatives only if asked.
 
 ## Honest limits
 

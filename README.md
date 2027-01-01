@@ -45,6 +45,14 @@ Anthropic's [help page](https://support.claude.com/en/articles/12512180-use-skil
 /plugin install natural-human-writing@natural-human-writing
 ```
 
+### One command, for Claude Code
+
+This uses the third-party [skills](https://www.npmjs.com/package/skills) installer and needs Node.js.
+
+```bash
+npx skills add raihan-ahmed-dip/natural-human-writing -g -a claude-code
+```
+
 ### Claude Code, by hand
 
 ```bash
@@ -76,13 +84,13 @@ The skill includes a small Python script (3.8 or later, nothing to install) that
 python3 skills/natural-human-writing/scripts/check_text.py draft.txt --source original.txt
 ```
 
-It lists numbers, links, quotations and code blocks that are missing or new, unusual characters, and clusters of stock phrases. It runs on your computer and sends nothing anywhere. It cannot check names or meaning, so read the result yourself. The phrase list is English only.
+It lists numbers, links, quotations, names and code blocks that are missing or new, unusual characters, and clusters of stock phrases. It runs on your computer and sends nothing anywhere. It can miss names and cannot check meaning, so read the result yourself. The phrase list is English only.
 
 ## What it does not promise
 
 **It cannot guarantee that an AI detector will pass the text.** Nobody can. Detectors disagree with each other, change over time and make mistakes in both directions, including flagging writing by real people. The aim here is writing that is good and natural. The [research notes](docs/research.md) explain the evidence.
 
-It has not been tested against any commercial detector, and it does not use tricks such as hidden characters or deliberate mistakes.
+In a small check, two public detectors gave opposite answers about the same rewrite: one said 19% AI and the other said 100%. See the [test results](docs/testing.md). The skill does not use tricks such as hidden characters or deliberate mistakes.
 
 If your school, publisher, employer or local law requires you to disclose AI help, that still applies. Have a qualified person review legal, medical, engineering or safety text.
 
@@ -96,6 +104,7 @@ skills/natural-human-writing/
   references/specialized-text.md   what must stay unchanged
   scripts/check_text.py            the checker
 docs/research.md                   sources and how they shaped the rules
+docs/testing.md                    what was tested, and the results
 tests/                             checker tests and before/after samples
 ```
 

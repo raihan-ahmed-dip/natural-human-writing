@@ -17,6 +17,7 @@ Default: leave it alone. Precision and convention matter more than natural flow 
 
 1. **All specialized.** Return the text unchanged. Report suspected errors separately, for example: "Clause 4.2 refers to clause 9, but the document ends at clause 8."
 2. **Mixed.** Mark the specialized spans, copy them exactly, and rewrite the prose around them.
+   A request to "humanize" a patient message, lease email or safety notice belongs here. The instructions stay word for word while the opening and closing become warmer. Tell the user the middle was left alone, and offer a plain-language version for a qualified person to approve.
 3. **The user explicitly asks to simplify specialized text**, such as a patient leaflet or a contract summary. Write it as a separate plain-language version, keep every figure, condition and warning, and say that the original remains the authority.
 4. **New specialized text.** Use the field's normal format. Do not invent statutes, cases, doses, standards, test results or references. Mark what a qualified person must confirm.
 
