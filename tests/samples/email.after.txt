@@ -1,0 +1,7 @@
+Hello,
+
+Invoice INV-2207, dated 3 March 2026, is still unpaid. The amount due is $1,480.50. Could you please arrange payment as soon as you can?
+
+If there's a problem with the invoice, write to billing@example.com and we'll help.
+
+Thank you

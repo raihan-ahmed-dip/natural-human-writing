@@ -1,0 +1,11 @@
+{
+  "name": "natural-human-writing",
+  "owner": { "name": "Raihan Ahmed Dip" },
+  "plugins": [
+    {
+      "name": "natural-human-writing",
+      "source": "./",
+      "description": "Writes or rewrites text so it reads naturally, in the tone you choose, with facts unchanged and specialized content left alone."
+    }
+  ]
+}

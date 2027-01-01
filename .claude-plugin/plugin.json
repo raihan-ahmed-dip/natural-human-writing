@@ -1,0 +1,20 @@
+{
+  "name": "natural-human-writing",
+  "version": "1.0.0",
+  "description": "Writes or rewrites text so it reads naturally, in the tone you choose, with facts unchanged and specialized content left alone.",
+  "author": {
+    "name": "Raihan Ahmed Dip"
+  },
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "humanizer",
+    "rewriting",
+    "paraphrase",
+    "editing",
+    "tone",
+    "claude-skill"
+  ],
+  "homepage": "https://github.com/raihan-ahmed-dip/natural-human-writing",
+  "repository": "https://github.com/raihan-ahmed-dip/natural-human-writing"
+}

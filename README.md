@@ -1,0 +1,114 @@
+# Natural Human Writing: a Claude skill
+
+A skill for Claude that writes new text, or rewrites text you already have, so it reads as if a careful person wrote it. It removes stock AI phrasing, suits the tone to the reader, and keeps your facts as they were.
+
+## Example
+
+**Before**
+
+> I hope this email finds you well. I am writing to reach out regarding invoice INV-2207, dated 3 March 2026, for the amount of $1,480.50, which remains outstanding. It would be greatly appreciated if you could kindly facilitate the payment at your earliest convenience. Additionally, please do not hesitate to leverage our support email, billing@example.com, should you require any assistance whatsoever.
+
+**After**
+
+> Hello,
+>
+> Invoice INV-2207, dated 3 March 2026, is still unpaid. The amount due is $1,480.50. Could you please arrange payment as soon as you can?
+>
+> If there's a problem with the invoice, write to billing@example.com and we'll help.
+>
+> Thank you
+
+There are more in [tests/samples](tests/samples).
+
+## What it does
+
+- **Creates and rewrites** emails, articles, essays, posts, bios, cover letters, reports and product copy.
+- **Offers 12 tones:** professional, friendly, casual, formal, academic, persuasive, journalistic, storytelling, instructional, empathetic, confident and witty. It can also follow a sample of your own writing.
+- **Protects facts.** Claude is told to keep names, numbers, dates, links, quotations and levels of certainty, and never to invent a detail or a personal story.
+- **Leaves specialized text alone.** Legal clauses, medical instructions, engineering specifications and code keep their wording and format. In a mixed document, only the ordinary prose is rewritten.
+- **Keeps the page clean.** Correct grammar and spelling, with no emoji or decorative symbols unless they are needed.
+
+## Install
+
+### Claude app (web or desktop)
+
+1. Download `natural-human-writing.zip` from the [latest release](https://github.com/raihan-ahmed-dip/natural-human-writing/releases/latest). Do not unzip it.
+2. Turn on code execution under **Settings > Capabilities**, if it is off.
+3. Upload the ZIP. Depending on your version of the app, go to **Plugins > Add > Upload plugin**, or to **Customize > Skills > + > Create skill > Upload a skill**.
+
+Anthropic's [help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current menu names.
+
+### Claude Code, as a plugin
+
+```
+/plugin marketplace add raihan-ahmed-dip/natural-human-writing
+/plugin install natural-human-writing@natural-human-writing
+```
+
+### Claude Code, by hand
+
+```bash
+git clone https://github.com/raihan-ahmed-dip/natural-human-writing.git
+mkdir -p ~/.claude/skills
+cp -r natural-human-writing/skills/natural-human-writing ~/.claude/skills/
+```
+
+The skill follows the open [Agent Skills format](https://agentskills.io/specification), so other tools that support the format should be able to load the same folder. It has been written for Claude.
+
+## Use
+
+Ask in your own words. Claude picks up the skill when the request fits, or you can name it.
+
+- "Rewrite this so it sounds natural: ..."
+- "This sounds like ChatGPT. Fix it, keep it formal."
+- "Write a friendly email telling customers we close on 24 December."
+- "Give me professional and casual versions of this update."
+- "Here are two posts I wrote. Write the next one in my style."
+- "Polish this lease email, but don't touch the clause."
+
+You will get better results if you say who will read it, which tone you want, and any real details worth including.
+
+## The checker
+
+The skill includes a small Python script (3.8 or later, nothing to install) that compares a rewrite with its source. Claude can run it, and so can you:
+
+```bash
+python3 skills/natural-human-writing/scripts/check_text.py draft.txt --source original.txt
+```
+
+It lists numbers, links, quotations and code blocks that are missing or new, unusual characters, and clusters of stock phrases. It runs on your computer and sends nothing anywhere. It cannot check names or meaning, so read the result yourself. The phrase list is English only.
+
+## What it does not promise
+
+**It cannot guarantee that an AI detector will pass the text.** Nobody can. Detectors disagree with each other, change over time and make mistakes in both directions, including flagging writing by real people. The aim here is writing that is good and natural. The [research notes](docs/research.md) explain the evidence.
+
+It has not been tested against any commercial detector, and it does not use tricks such as hidden characters or deliberate mistakes.
+
+If your school, publisher, employer or local law requires you to disclose AI help, that still applies. Have a qualified person review legal, medical, engineering or safety text.
+
+## What's in the repository
+
+```
+skills/natural-human-writing/
+  SKILL.md                         the main instructions
+  references/ai-patterns.md        patterns to remove, and when to keep them
+  references/tones.md              tone guide and matching a writing sample
+  references/specialized-text.md   what must stay unchanged
+  scripts/check_text.py            the checker
+docs/research.md                   sources and how they shaped the rules
+tests/                             checker tests and before/after samples
+```
+
+Run the tests with:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## Contributing
+
+Suggestions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and [CHANGELOG.md](CHANGELOG.md) for the version history.
+
+## License
+
+[MIT](LICENSE). You can use, change and share it, including commercially, as long as you keep the licence notice.
