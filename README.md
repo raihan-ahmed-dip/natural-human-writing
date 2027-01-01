@@ -114,6 +114,14 @@ Run the tests with:
 python3 -m unittest discover -s tests
 ```
 
+## Privacy and help
+
+The skill is a set of text instructions and one script that runs where Claude runs it. It collects nothing and contacts no outside service. Your text is handled by Claude under your own Claude account.
+
+- **Claude doesn't use the skill:** name it in your request, such as "use natural-human-writing", and check that it is turned on.
+- **The upload fails:** use the ZIP from the release page, not GitHub's "Source code" download.
+- **Anything else:** [open an issue](https://github.com/raihan-ahmed-dip/natural-human-writing/issues). Leave private text out of it.
+
 ## Contributing
 
 Suggestions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and [CHANGELOG.md](CHANGELOG.md) for the version history.
