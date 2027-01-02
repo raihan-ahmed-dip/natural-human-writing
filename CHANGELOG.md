@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- Added `directory-edition/`, a text-only copy for Anthropic's plugin directory, which accepts scripts only from Verified organizations. The main skill is unchanged.
+- Added `directory-edition/`, a text-only copy for Anthropic's plugin directory, which accepts scripts only from Verified organizations. The main skill is unchanged. It is listed there as Natural Human Writing.
 
 ## 1.1.0 (2027-01-01)
 

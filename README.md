@@ -30,6 +30,16 @@ There are more in [tests/samples](tests/samples).
 
 ## Install
 
+### From Anthropic's plugin directory
+
+In a recent version of Claude Code:
+
+```
+/plugin install natural-human-writing@anthropic-plugin-directory
+```
+
+It is also listed for the Claude apps and Cowork: look for "Natural Human Writing" in the plugin directory. This edition has the same writing instructions without the optional checker script. The options below include the checker.
+
 ### Claude app (web or desktop)
 
 1. Download `natural-human-writing.zip` from the [latest release](https://github.com/raihan-ahmed-dip/natural-human-writing/releases/latest). Do not unzip it.
